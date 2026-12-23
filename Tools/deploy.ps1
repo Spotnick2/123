@@ -201,7 +201,7 @@ function Deploy-Probe {
     if (-not (Get-Command -Name $hostDeploy).Parameters.ContainsKey("Module")) {
         Write-Error "ForeverProbe at $ForeverProbe has no deploy.ps1 -Module (ForeverProbe#47): update that checkout"; exit 1
     }
-    & pwsh -NoProfile -File $hostDeploy -AddOnsPath $AddOnsPath -Module (Join-Path $RepoRoot "Tools\OneTwoThreeProbe")
+    & pwsh -NoProfile -File $hostDeploy -AddOnsPath $AddOnsPath -Module (Join-Path $RepoRoot "Tools\OneTwoThreeProbe") -Lua $Lua
     if ($LASTEXITCODE -ne 0) { Write-Error "probe deploy refused (OneTwoThreeProbe)"; exit 1 }
 }
 
