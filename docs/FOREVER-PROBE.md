@@ -1,7 +1,7 @@
 # 123 — what is measured on WoW: Forever
 
 The probe is a ForeverProbe module (#35; `References/Docs/PROBES.md`). Run it on a Warlock:
-`pwsh Tools/deploy.ps1 -Probe` (it deploys the `..\ForeverProbe` host first), `/reload`,
+`pwsh Tools/deploy.ps1 -Probe` (through `..\ForeverProbe`'s `deploy.ps1 -Module`), `/reload`,
 `/console scriptErrors 1`, then `/fp 123 <command>` (the commands below; `/fp 123` lists them).
 Lines go to the ForeverProbe console (`/fp`), never to chat, and to
 `WTF\Account\<id>\SavedVariables\OneTwoThreeProbe.lua` (`log`) on `/reload` or logout. Sessions
