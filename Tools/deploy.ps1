@@ -57,6 +57,9 @@ if (-not (Test-Path $AddOnsPath)) {
     exit 1
 }
 $AddOnsPath = (Resolve-Path -LiteralPath $AddOnsPath).Path
+# Absolute too: ForeverProbe's deploy looks for luac beside it after changing
+# folder.
+if (Test-Path -LiteralPath $Lua) { $Lua = (Resolve-Path -LiteralPath $Lua).ProviderPath }
 
 function Get-ShippedFiles {
     Push-Location $RepoRoot
@@ -102,7 +105,12 @@ function Resolve-Libraries {
         } catch {
             Write-Host $_.Exception.Message -ForegroundColor Red
         } finally {
-            foreach ($var in $before.Keys) { [Environment]::SetEnvironmentVariable($var, $before[$var]) }
+            # A $null passed to SetEnvironmentVariable arrives as "", which
+            # leaves the variable set and empty in the caller's session.
+            foreach ($var in $before.Keys) {
+                if ($null -eq $before[$var]) { Remove-Item "Env:$var" -ErrorAction SilentlyContinue }
+                else { [Environment]::SetEnvironmentVariable($var, $before[$var]) }
+            }
         }
         $missing = @($Libraries | Where-Object { -not $_.Param -and -not ($pins -and $pins[$_.Var]) } | ForEach-Object { $_.Name })
         if ($missing) {
