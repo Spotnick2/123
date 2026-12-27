@@ -56,17 +56,6 @@ end
 -- widget type on this build: Kit.checkMethods checks every call)
 ------------------------------------------------------------
 
--- A frame's own scale (the bar's size option, the wheel's hover growth:
--- tests read w._scale). 1 unless set.
-function Methods.SetScale(w, s) w._scale = s end
-function Methods.GetScale(w) return w._scale or 1 end
-function Methods.GetNumPoints(w) return #w._points end
-function Methods.GetTexture(t) return t._file end
--- The bar is dragged: IsMovable answers SetMovable.
-function Methods.SetMovable(w, v) w._movable = v and true or false end
-function Methods.IsMovable(w) return w._movable == true end
-function Methods.StartMoving(w) w._moving = true end
-function Methods.StopMovingOrSizing(w) w._moving = false end
 -- The secure buttons' click edges (tests check both are registered).
 function Methods.RegisterForClicks(b, ...) b._clicks = { ... } end
 -- Frame:CreateLine (SimpleFrameAPI): a Line region of the frame.
@@ -187,7 +176,6 @@ end
 ------------------------------------------------------------
 
 GameTooltip = newWidget("GameTooltip", UIParent, "GameTooltip")
-GameFontNormal, GameFontHighlight = {}, {}
 WorldFrame = newWidget("Frame", nil, "WorldFrame")
 
 ------------------------------------------------------------

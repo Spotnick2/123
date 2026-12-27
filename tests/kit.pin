@@ -1,5 +1,5 @@
 # WowTestKit for these tests: the commit, and the client build to test against.
-# 123 records no MEASURED_ON_BUILD, so the build is the newest the kit has data for.
-sha=38c8a6c58a8caaf3b4cee41424e6e43502102a45
+# The build moves at an Interface bump, or when 123 needs a newer build's data.
+sha=44042d5166f22e655da3b3b9005875e64150d313
 build=70959
 api=2

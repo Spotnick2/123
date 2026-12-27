@@ -197,7 +197,7 @@ ns.char.sacrificePair = { sacrifice = 0, keep = 0 }
 ns.Options.panel:GetScript("OnShow")(ns.Options.panel)
 local sac, keep
 for _, c in ipairs(ns.Options.panel._children) do
-    local label = c._points and c._points[1] and c:GetText()
+    local label = c._points and c._points[1] and c.GetText and c:GetText()
     if c.GetScript and c:GetScript("OnClick") and label then
         if label == "None" and not sac then sac = c elseif label == "None" and sac and not keep then keep = c end
     end

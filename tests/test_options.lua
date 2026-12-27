@@ -16,7 +16,7 @@ check(#Options.panel._children > 10, "built on the first show")
 -- The page's widgets, by their text.
 local function find(text)
     for _, c in ipairs(Options.panel._children) do
-        if (c.label and c.label:GetText() == text) or c:GetText() == text then return c end
+        if (c.label and c.label:GetText() == text) or (c.GetText and c:GetText() == text) then return c end
     end
     error("no control " .. text)
 end

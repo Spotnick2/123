@@ -38,8 +38,13 @@ is confirmed with the dev probe (`Tools/OneTwoThreeProbe`, a ForeverProbe module
     `..\ForeverProbe` (private: CI sets `FOREVERPROBE_OPTIONAL=1` and that file skips).
 - Deploy: `pwsh Tools/deploy.ps1` (`-Probe` adds the dev probe, `-ProbeOnly` deploys just the probe).
   It deploys git-tracked files only (stage new files first) to
-  `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns`, and LibGlass from the
-  sibling checkout `..\LibGlass`.
+  `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns`.
+  - LibGlass and LibShowcase come at their `.pkgmeta` pins, from the clean cached copies
+    `References\Tools\Use-LibAt.ps1` makes, and nothing is deployed if a pin can't be resolved. A path
+    passed as `-LibGlass` / `-LibShowcase`, then a set `$env:LIBGLASS` / `$env:LIBSHOWCASE`, wins.
+    `-SiblingLibs` deploys `..\LibGlass` and `..\LibShowcase` as they are, to try local library work.
+  - The probe goes through ForeverProbe's `deploy.ps1 -Module`: it checks and lints the module,
+    deploys the host, stamps the copied TOC with `## X-FP-Commit` and removes stale files.
 - `/reload` loads changed files and a brand-new addon folder (ForeverProbe GUIDE.md section 7); exit fully only to test persistence. Enable `/console scriptErrors 1`.
 
 ## Workflow

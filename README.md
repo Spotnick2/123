@@ -147,7 +147,8 @@ LibDBIcon for the minimap button.
 The demons' portraits and voices are the game's own.
 
 ## Development
-See `AGENTS.md`. Tests: `pwsh tests/run.ps1`. Deploy: `pwsh Tools/deploy.ps1 [-Probe]`.
+See `AGENTS.md`. Tests: `pwsh tests/run.ps1`. Deploy: `pwsh Tools/deploy.ps1 [-Probe]`
+(`-SiblingLibs` with LibGlass and LibShowcase cloned beside this repository).
 Screenshots: `python Tools/make_screenshots.py` (names blurred).
 
 ## Licence
